@@ -360,6 +360,12 @@ static int  diskid_is_zero(void);
 static int  wpflag_is_set(void);
 static void fmt_diskid(char *buf);
 
+#if defined(__WATCOMC__) || defined(__ia16__)
+/* Forward declaration -- defined in SEC:DISKIO, but cmd_geometry()
+ * needs it for the interactive drive prompt. */
+static int disk_parse_drive(const char *s);
+#endif
+
 /* ***************************************************************************
  * SEC:HOSTILEDETECT -- GPT block, GRUB/LILO warn, hostile_write_ok guard
  *
